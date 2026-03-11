@@ -1,12 +1,14 @@
 # Cardiovascular Risk Prediction API
 
-A production-ready Machine Learning API that predicts cardiovascular disease risk and generates automated patient reports.
+A production-ready Machine Learning API that predicts cardiovascular disease risk using clinical patient data and automatically generates patient reports.
 
-The application is built using FastAPI and deployed on the cloud using Docker and Render.
+The application is built using FastAPI, containerized with Docker, and deployed on the cloud using Render.
 
 ---
 
 ## Live API
+
+Access the deployed API here:
 
 https://cardiovascular-risk-api.onrender.com/docs
 
@@ -15,9 +17,9 @@ https://cardiovascular-risk-api.onrender.com/docs
 ## Project Overview
 
 Cardiovascular diseases are one of the leading causes of death globally.  
-This project provides an automated system that predicts cardiovascular risk using clinical patient data and generates a structured medical report.
+This project provides an automated system that predicts cardiovascular risk using patient clinical features and generates a structured medical report.
 
-The system exposes a REST API for real-time predictions.
+The system exposes a REST API for real-time predictions and can be integrated into healthcare applications.
 
 ---
 
@@ -34,120 +36,172 @@ The system exposes a REST API for real-time predictions.
 
 ## Tech Stack
 
-Python  
-FastAPI  
-Scikit-learn  
-Docker  
-Render Cloud  
-Pandas  
-NumPy
+- Python
+- FastAPI
+- Scikit-learn
+- Docker
+- Render
+- Pandas
+- NumPy
 
 ---
 
 ## System Architecture
 
-User / Client  
-↓  
-FastAPI REST API  
-↓  
-Data Validation (Pydantic)  
-↓  
-Preprocessing Pipeline  
-↓  
-Machine Learning Model  
-↓  
-Risk Prediction  
-↓  
-PDF Report Generator  
-↓  
-Docker Container  
-↓  
+```
+User / Client
+      │
+      ▼
+FastAPI REST API
+      │
+      ▼
+Data Validation (Pydantic Schema)
+      │
+      ▼
+Preprocessing Pipeline
+      │
+      ▼
+Machine Learning Model
+      │
+      ▼
+Risk Prediction
+      │
+      ▼
+PDF Report Generator
+      │
+      ▼
+Docker Container
+      │
+      ▼
 Render Cloud Deployment
+```
 
 ---
 
 ## API Endpoint
 
-### POST /predict
+### POST `/predict`
 
 Predict cardiovascular disease risk.
 
-Example Request
+### Example Request
 
 ```json
 {
- "age": 55,
- "sex": 1,
- "cp": 2,
- "trestbps": 140,
- "chol": 245,
- "fbs": 1,
- "restecg": 1,
- "thalach": 150,
- "exang": 0,
- "oldpeak": 1.2,
- "slope": 1,
- "ca": 1,
- "thal": 2
+  "age": 55,
+  "sex": 1,
+  "cp": 2,
+  "trestbps": 140,
+  "chol": 245,
+  "fbs": 1,
+  "restecg": 1,
+  "thalach": 150,
+  "exang": 0,
+  "oldpeak": 1.2,
+  "slope": 1,
+  "ca": 1,
+  "thal": 2
 }
+```
 
-Example Response
+### Example Response
+
+```json
 {
- "prediction": "High Risk",
- "risk_score": 0.82
+  "prediction": "High Risk",
+  "risk_score": 0.82
 }
+```
 
-Model Training
+---
 
-The machine learning model was trained using the UCI Heart Disease dataset.
+## Model Training
 
-Steps involved:
+The machine learning model was trained using the **UCI Heart Disease dataset**.
 
-Data Cleaning
+Training pipeline:
 
-Feature Engineering
+1. Data Cleaning  
+2. Feature Engineering  
+3. Feature Scaling  
+4. Model Training using Random Forest Classifier  
+5. Model Serialization using Pickle  
 
-Feature Scaling
+Generated artifacts:
 
-Model Training using Random Forest Classifier
-
-Model Serialization using Pickle
-
-Artifacts Generated:
-
+```
 models/model.pkl
 models/scaler.pkl
+```
 
-Running Locally
+---
+
+## Running Locally
 
 Clone the repository
 
+```
 git clone https://github.com/Yaseen2112/cardiovascular-risk-api
+```
+
+Navigate to the project directory
+
+```
+cd cardiovascular-risk-api
+```
 
 Install dependencies
 
+```
 pip install -r requirements.txt
+```
 
-Run the application
+Run the API
 
-uvicorn main:app --reload
+```
+uvicorn src.main:app --reload
+```
 
-Open
+Open in browser
 
+```
 http://127.0.0.1:8000/docs
+```
 
-Deployment
+---
 
-The application is containerized using Docker and deployed on Render cloud platform.
+## Deployment
 
-Future Improvements
+The application is containerized using Docker and deployed on Render Cloud.
 
-Add authentication
-Add model monitoring
-Add CI/CD pipeline
-Add database for patient records
+Deployment workflow:
 
-Author
+```
+Local Development
+        │
+        ▼
+Docker Containerization
+        │
+        ▼
+GitHub Repository
+        │
+        ▼
+Render Cloud Deployment
+```
 
-Shaik Yaseen
+---
+
+## Future Improvements
+
+- Add authentication for API access
+- Add model monitoring and logging
+- Add CI/CD pipeline
+- Add database for patient records
+- Add model versioning
+
+---
+
+## Author
+
+**Shaik Yaseen**  
 Machine Learning & AI Developer
