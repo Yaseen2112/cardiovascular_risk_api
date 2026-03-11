@@ -191,6 +191,20 @@ Render Cloud Deployment
 
 ---
 
+---
+
+## Project Highlights
+
+* Built an **end-to-end Machine Learning system** for cardiovascular disease risk prediction.
+* Designed and implemented a **RESTful API using FastAPI** for real-time model inference.
+* Implemented **data validation using Pydantic schemas** to ensure correct API input structure.
+* Containerized the entire application using **Docker** for consistent and portable deployment.
+* Deployed the production-ready ML API on **Render cloud platform**.
+* Integrated **automated PDF report generation** for patient risk analysis.
+* Enabled **interactive testing using Swagger UI documentation**.
+
+---
+
 ## Future Improvements
 
 - Add authentication for API access
